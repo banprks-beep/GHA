@@ -30,5 +30,6 @@ jobs:
            echo "Configuration variables | Version of App is ${{vars.Version}}"
            echo "Secret | Secret key is ${{secrets.KEY}}"
            ${{secrets.KEY_VISIBLE}}
+           echo "Context Variables | Repo Name is ${{github.repository}}"
         env:
             expire: 10days
