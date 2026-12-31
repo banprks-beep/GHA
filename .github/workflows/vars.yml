@@ -25,6 +25,10 @@ jobs:
     steps:
       # Runs a single command using the runners shell
       - name: All Type of variable and sevrets
-        run: echo "$author has created the api $baseapi which will expire in $expire"
+        run: |
+           echo "Workflow Variables |$author has created the api $baseapi which will expire in $expire"
+           echo "Configuration variables | Version of App is ${{vars.Version}}"
+           echo "Secret | Secret key is ${{secrets.KEY}}"
+           ${{secrets.KEY_VISIBLE}}
         env:
             expire: 10days
